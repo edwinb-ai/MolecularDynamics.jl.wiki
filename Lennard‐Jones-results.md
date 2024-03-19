@@ -26,16 +26,6 @@ To obtain the thermodynamic results such as temperature, $`T^{*} = k_{B} T / \ep
 
 To obtain the self-diffusion coefficient average values were sampled every $`1 \times 10^{3} \tau^{*}`$, which then were averaged. This was done for a total number of 10 independent simulations, which change in the pseudo-random number generator seed. These averages are then averaged and the error is estimated as the standard deviation of the mean. Essentially, we are estimating a probability distribution of the mean for the self-diffusion coefficient. This practice is to ensure noise reduction in the estimation of the self-diffusion coefficient. Other estimations based on bootstrapping will also be reported.
 
-## LAMMPS
-| $T^{*}$  | $\rho^{*}$   | $U^{*}$  | $P^{*}$ | $D^{*}$  |
-|----------|-------|-----------|-----------|-----------|
-| 0.850(1) | 0.776 | -5.511(1) | 0.0018(7) | 0.061(3)  |
-| 0.849(1) | 0.780 | -5.538(1) | 0.0413(8) | 0.060(2)  |
-| 0.850(1) | 0.820 | -5.794(2) | 0.5489(9) | 0.4746(9) |
-| 0.849(1) | 0.840 | -5.914(2) | 0.8798(9) | 0.0362(9) |
-| 0.849(1) | 0.860 | -6.029(2) | 1.267(1)   | 0.0362(9) |
-| 0.850(1) | 0.900 | -6.235(2) | 2.245(1)   | 0.0271(9) |
-
 ## `MolecularDynamics.jl`
 | $T^{*}$  | $\rho^{*}$   | $U^{*}$  | $P^{*}$ | $D^{*}$  |
 |----------|-------|-----------|-----------|-----------|
@@ -45,3 +35,13 @@ To obtain the self-diffusion coefficient average values were sampled every $`1 \
 | 0.849(2) | 0.840 | -5.915(3) | 0.8804(3) |  |
 | 0.849(2) | 0.860 | -6.029(3) | 1.2718(8)   |  |
 | 0.850(2) | 0.900 | -6.235(3) | 2.2465(6)   |  |
+
+## LAMMPS
+| $T^{*}$  | $\rho^{*}$   | $U^{*}$  | $P^{*}$ | $D^{*}$  |
+|----------|-------|-----------|-----------|-----------|
+| 0.850(1) | 0.776 | -5.511(1) | 0.0018(7) | 0.061(3)  |
+| 0.849(1) | 0.780 | -5.538(1) | 0.0413(8) | 0.060(2)  |
+| 0.850(1) | 0.820 | -5.794(2) | 0.5489(9) | 0.4746(9) |
+| 0.849(1) | 0.840 | -5.914(2) | 0.8798(9) | 0.0362(9) |
+| 0.849(1) | 0.860 | -6.029(2) | 1.267(1)   | 0.0362(9) |
+| 0.850(1) | 0.900 | -6.235(2) | 2.245(1)   | 0.0271(9) |

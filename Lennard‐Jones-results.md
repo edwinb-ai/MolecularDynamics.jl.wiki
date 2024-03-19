@@ -14,6 +14,8 @@ It is important that this thermostat is used to report the self-diffusion coeffi
 ### Why sample the canonical ensemble?
 Following the [NIST website](https://mmlapps.nist.gov/srs/LJ_PURE/md.htm), the results should have been obtained using the NVE ensemble. However, equilibrating the systems at the correct temperature proved to be complicated, due to the systems constantly moving to a different minima. The largest simulation was of $1 \times 10^{9} \tau^{*}$, and still the systems would not stay in the correct temperature, they would drift to another temperature during sampling of the NVE ensemble.
 
+According to statistical mechanics, since all ensembles are equivalent, the ensemble used to estimate the quantity should not matter. However, good control of the temperature without affecting the trajectories of the particles is of critical importance.
+
 For this reason, the Bussi-Donadio-Parrinello thermostat was chosen, since it does not affect the estimation of dynamical quantities.
 
 ## Simulation details

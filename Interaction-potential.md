@@ -34,12 +34,12 @@ In this snippet, we have defined a new type `PseudoSquareShoulder` that has a si
 Internally, `MolecularDynamics.jl` computes energies and forces by enforcing multiple dispatch on the `evaluate` method that has the following generic signature.
 
 ```julia
-function evaluate(pot::Potential, r::Real; sigma1::Float64, sigma2::Float64, kwargs...)
+function evaluate(pot::Potential, r::Real, sigma1::Float64, sigma2::Float64; kwargs...)
     return error("evaluate not implemented for potential type: $(typeof(pot))")
 end
 ```
 
-The first argument is the argument `pot` of type `Potential`, so all sub-types of `Potential` must implement this interface. The other argument, `r`, is the distance between particles. As of this time, `MolecularDynamics.jl` can only handle pairwise interactions.
+The first argument is the argument `pot` of type `Potential`, so all sub-types of `Potential` must implement this interface. The next argument, `r`, is the distance between particles. As of this time, `MolecularDynamics.jl` can only handle pairwise interactions, and that is the reason the next two arguments represent the diameter of the two particles that will interact, `sigma1` and `sigma2`. These arguments must be passed in exactly this order, but if your system is monodisperse with only one type of particle, you can safely use just one of them, or include a safeguard making sure both diameters are the same.
 
 However, one fundamental and very important thing is that the `evaluate` method must always return **two values**, and always in the **same order**. The **first** will be considered the evaluation of the interaction potential, which will be used for computing the **energy** of the system. The **second** will be considered the negative of the gradient of the potential, which will be used for computing the **forces** of the system.
 

@@ -6,6 +6,8 @@ This is similar to the results reported in the [NIST website](https://mmlapps.ni
 
 I am reporting these results because when I was writing `MolecularDynamics.jl`, I was testing against the data from NIST but couldn't reproduce the results for the pressure. So I decided to run the same analysis using LAMMPS and my own code. As you can see, almost all results are in statistical agreement with those from NIST except for the pressure.
 
+Both codes do agree, in pressure as well as in energy, with the NVT Monte Carlo results that NIST reports for the same model ([NIST website](https://mmlapps.nist.gov/srs/LJ_PURE/mc.htm), $N=500$) at five of these densities. At $`\rho^{*} = 0.900`$, for example, $`P^{*}`$ is 2.249(3) with `MolecularDynamics.jl`, 2.245(1) with LAMMPS and 2.231(27) from the NIST Monte Carlo, but 2.544(6) in the NIST molecular dynamics table. The discrepancy therefore seems to lie in the NIST molecular dynamics pressures, not in either code.
+
 ## Thermostat
 The thermostat used was the Bussi-Donadio-Parrinello ([paper](https://doi.org/10.1063/1.2408420)) thermostat, which is a global stochastic velocity rescaling thermostat. The time constant of the thermostat was set to $`0.5 \tau^{*}`$ (100 time steps), with $`\tau^{*} = \sqrt{(m \sigma^{2} / \epsilon)}`$ the time unit.
 
